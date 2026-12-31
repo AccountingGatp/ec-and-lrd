@@ -1,1 +1,172 @@
-html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efficient Commerce | Sales Automation</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--background:#f5f6f2;--surface:#fff;--sidebar:#203e37;--primary:#284b43;--primary-hover:#31584c;--accent:#52806c;--sage-light:#edf4ed;--text:#23322f;--muted:#53645a;--border:#e4e9e3;--success-bg:#eaf4ea;--success-text:#367049;--warning-bg:#fff4e2;--warning-text:#754b19;--error-bg:#fff2eb;--error-text:#a5532a;--font-heading:Georgia,serif;--font-body:Inter,"Segoe UI",Arial,sans-serif;--radius-card:11px;--radius-control:6px}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:14px}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--sidebar);color:#fff;padding:28px 18px;flex-shrink:0}.brand{font:24px var(--font-heading);margin:4px 10px 6px}.subbrand{font-size:12px;color:#c5d5cc;margin:0 10px 36px}.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#b7c9bf;margin:0 10px 10px}.nav-item{padding:12px 13px;border-radius:7px;background:#31584c;color:white;font-weight:600}.main{flex:1;min-width:0;padding:34px 38px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent);font-weight:700}.page-title{font:34px var(--font-heading);margin:7px 0 8px}.intro{color:var(--muted);margin:0 0 26px;line-height:1.55}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px;margin-bottom:20px}.card h2{font-size:19px;margin:0 0 7px}.muted{color:var(--muted)}.upload{position:relative;display:block;border:2px dashed #aebeb2;border-radius:9px;padding:30px 22px;text-align:center;background:#fbfcfa;cursor:pointer;min-height:145px;transition:border-color .15s ease,background .15s ease}.upload:hover,.upload:focus-within{border-color:var(--accent);background:#f1f7f1}.upload:focus-within{outline:3px solid rgba(82,128,108,.18);outline-offset:2px}.upload strong{display:block;font-size:15px;margin:8px 0 5px}.upload input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid var(--border);border-radius:6px;padding:10px 15px;background:white;color:var(--text);font-weight:600;cursor:pointer}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin-bottom:20px}.stat{background:white;border:1px solid var(--border);border-radius:9px;padding:16px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:23px;font-weight:700;margin-top:7px;font-variant-numeric:tabular-nums}.notice{padding:12px 14px;border-radius:7px;margin:12px 0;font-size:13px;line-height:1.5}.notice.success{background:var(--success-bg);color:var(--success-text)}.notice.warning{background:var(--warning-bg);color:var(--warning-text)}.notice.error{background:var(--error-bg);color:var(--error-text)}.hidden{display:none!important}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--border);margin:5px 0 14px}.tab{border:0;background:transparent;padding:11px 16px;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--primary);border-bottom-color:var(--accent)}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:7px;max-height:490px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{position:sticky;top:0;background:#f4f7f3;text-align:left;color:#43564b;font-weight:700;z-index:1}th,td{padding:10px 12px;border-bottom:1px solid var(--border)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.empty{text-align:center;color:var(--muted);padding:36px}.footer-note{font-size:12px;color:var(--muted);margin-top:13px;line-height:1.5}.file-name{font-weight:600;color:var(--primary);margin-top:9px}.section-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:12px}@media(max-width:850px){.sidebar{width:190px}.main{padding:26px 20px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:15px 18px}.brand{font-size:21px}.subbrand{margin-bottom:12px}.nav-label{display:none}.main{padding:22px 14px}.page-title{font-size:28px}.card{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar"><div class="brand">GATP</div><div class="subbrand">Accounting & Operations</div><div class="nav-label">Workspace</div><div class="nav-item">Sales Automation</div></aside>
+<main class="main">
+<div class="eyebrow">Efficient Commerce</div>
+<h1 class="page-title">Sales by Item Automation</h1>
+<p class="intro">Upload the Sales by Item Details Excel report to calculate item-level costs and generate the corresponding Bill and Invoice files.</p>
+<section class="card">
+<h2>Upload source report</h2>
+<p class="muted">Select the Excel report containing Type, Date, Num, Memo, Name, Item, Qty, Sales Price, Amount and Balance.</p>
+<label class="upload" for="fileInput"><span style="font-size:25px" aria-hidden="true">↥</span><strong>Choose an Excel file</strong><span class="muted small">Click anywhere in this box to browse · .xlsx or .xls</span><input id="fileInput" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" aria-label="Choose an Excel file"></label>
+<div id="fileName" class="file-name"></div>
+<div id="message" aria-live="polite"></div>
+<div class="actions"><button id="processBtn" class="btn primary" disabled>Process report</button><button id="clearBtn" class="btn" disabled>Clear</button></div>
+<div class="footer-note">The file is processed locally in your browser. It is not uploaded to a server. SheetJS is loaded from a CDN, so an internet connection is required to load the Excel reader.</div>
+</section>
+<div id="results" class="hidden">
+<div class="stats">
+<div class="stat"><div class="label">Source transactions</div><div class="value" id="statTransactions">0</div></div>
+<div class="stat"><div class="label">Items after grouping</div><div class="value" id="statItems">0</div></div>
+<div class="stat"><div class="label">Total quantity</div><div class="value" id="statQty">0</div></div>
+<div class="stat"><div class="label">Total bill amount</div><div class="value" id="statAmount">$0.00</div></div>
+</div>
+<section class="card">
+<div class="section-row"><div><h2>Generated accounting data</h2><div class="muted small">Review the calculated rows before exporting.</div></div><button id="downloadBtn" class="btn primary">Download Excel outputs</button></div>
+<div class="tabs"><button class="tab active" data-tab="bill">Bills</button><button class="tab" data-tab="invoice">Invoice</button><button class="tab" data-tab="calculation">Calculation details</button></div>
+<div id="tableArea"></div>
+<div class="footer-note">Export creates one Excel workbook with exactly three sheets: Bills, Invoice and Working. Amounts are calculated from the source report using the supplied Access query logic.</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+let sourceFile=null, billRows=[], invoiceRows=[], calcRows=[], activeTab='bill', transactionCount=0, months=[];
+const $=id=>document.getElementById(id);
+const fmt=(n)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function showMessage(text,type='success'){ $('message').innerHTML=text?`<div class="notice ${type}">${text}</div>`:''; }
+function dateValue(v){
+ if(v instanceof Date && !isNaN(v)) return new Date(v.getFullYear(),v.getMonth(),v.getDate());
+ if(typeof v==='number' && v>20000 && v<80000){const d=XLSX.SSF.parse_date_code(v);if(d)return new Date(d.y,d.m-1,d.d);}
+ if(typeof v==='string'&&v.trim()){
+  const s=v.trim(); let m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m){let a=+m[1],b=+m[2],y=+m[3];return a>12?new Date(y,b-1,a):new Date(y,a-1,b);}
+  const d=new Date(s);if(!isNaN(d))return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ }
+ return null;
+}
+function num(v){if(typeof v==='number')return v;if(v===null||v===undefined||String(v).trim()==='')return 0;let n=Number(String(v).replace(/[$,]/g,''));return Number.isFinite(n)?n:0;}
+function bankRound(value,places=2){
+ const p=10**places,x=value*p,lo=Math.floor(x),frac=x-lo,eps=1e-9;
+ let r;if(Math.abs(frac-.5)<eps)r=(lo%2===0)?lo:lo+1;else r=Math.round(x);
+ return r/p;
+}
+function cleanItem(item){const s=String(item??'');const i=s.indexOf('(');return (i>=0?s.slice(0,i):s).trim();}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
+function mmddyyyy(d){return String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+d.getFullYear();}
+function firstOfMonth(d){return new Date(d.getFullYear(),d.getMonth(),1);}
+function findHeader(rows){
+ const norm=x=>String(x??'').trim().toLowerCase();
+ const required=['type','date','num','memo','name','item','qty','sales price','amount','balance'];
+ for(let r=0;r<Math.min(rows.length,80);r++){
+  const vals=rows[r].map(norm);
+  if(required.every(k=>vals.includes(k)))return {row:r,cols:Object.fromEntries(required.map(k=>[k,vals.indexOf(k)]))};
+ }
+ return null;
+}
+async function readWorkbook(file){
+ if(!window.XLSX)throw new Error('Excel reader did not load. Check your internet connection and refresh the page.');
+ const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:'array',cellDates:true});
+ let sheetName=wb.SheetNames[0],ws=wb.Sheets[sheetName];
+ const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
+ const head=findHeader(rows);if(!head)throw new Error('Could not find the expected column headers in the first 80 rows of the first worksheet.');
+ const records=[];
+ for(let r=head.row+1;r<rows.length;r++){
+  const row=rows[r]||[],get=k=>row[head.cols[k]];
+  const type=String(get('type')??'').trim(),item=get('item'),qtyVal=get('qty'),dt=dateValue(get('date'));
+  // Keep only actual transaction-like rows. Access's header and subtotal rows are not transactions.
+  if(!dt||item===null||item===undefined||String(item).trim()==='')continue;
+  records.push({type,date:dt,num:get('num'),memo:get('memo'),name:get('name'),item:String(item).trim(),qty:num(qtyVal),salesPrice:num(get('sales price')),amount:num(get('amount')),balance:num(get('balance'))});
+ }
+ if(!records.length)throw new Error('No transaction rows were found. Confirm that the report includes transaction detail rows and the expected headers.');
+ return records;
+}
+function processRecords(records){
+ // shipETC anti-join: exclude item values containing Shipping or Customer Service Credit, plus blank/header values.
+ const eligible=records.filter(r=>{
+  const s=r.item.toLowerCase();
+  return !s.includes('shipping')&&!s.includes('customer service credit')&&s!==''&&s!=='item';
+ });
+ // Filt_2 applies Qty >= 1; negative credit memo quantities are therefore excluded.
+ const positive=eligible.filter(r=>r.qty>=1);
+ const groups=new Map();
+ for(const r of positive){
+  const item=cleanItem(r.item);if(!item)continue;
+  if(!groups.has(item))groups.set(item,{item,qty:0,amount:0,sourceRows:0});
+  const g=groups.get(item);g.qty+=r.qty;g.amount+=r.amount;g.sourceRows++;
+ }
+ const grouped=[...groups.values()].filter(g=>g.qty!==0).map(g=>{
+  const per=bankRound(g.amount/g.qty,2),cost=bankRound(per*.8,2),bill=cost*g.qty;
+  return {...g,perUnitSellingPrice:per,billPerUnitCost:cost,billAmount:bill};
+ }).sort((a,b)=>a.item.localeCompare(b.item));
+ // Firstdatemonth returns one first-of-month date per month. The SQL then cross-joins
+ // those dates to every item; reproduce that behavior and explicitly warn for >1 month.
+ const monthMap=new Map();for(const r of records){const k=dateKey(r.date);if(!monthMap.has(k))monthMap.set(k,firstOfMonth(r.date));}
+ const monthDates=[...monthMap.values()].sort((a,b)=>a-b);
+ const bill=[],invoice=[],working=[];
+ for(const d of monthDates){
+  for(const g of grouped){
+   const amount=g.billPerUnitCost*g.qty;
+   working.push({Item:g.item,Qty:g.qty,Amount:g.amount,'Per Unit Selling Price':g.perUnitSellingPrice,'Bill per unit cost':g.billPerUnitCost,'Bill amount':amount,Fdate:d});
+   bill.push({Vendor:'Logistical Resource Development Inc',TxnDate:d,Refnumber:'EC'+mmddyyyy(d),BillDue:'',Memo:'Purchases from LRD for '+d.toLocaleString('en-US',{month:'short',year:'numeric'}),'Items item':g.item,'Items Qty':g.qty,'Items cost (unit)':g.billPerUnitCost,'Items Amt':amount});
+   invoice.push({Customer:'Efficient Commerce',Template:'Service Invoice',Date:d,'Invoice no':'EC'+mmddyyyy(d),'Items item':g.item,'Items Qty':g.qty,'Items cost (unit)':g.billPerUnitCost,Amount:amount,'Sales Tax Item':'Non',Tax:'Non'});
+  }
+ }
+ return {grouped,bill,invoice,working,months:monthDates,transactions:records.length,eligible:eligible.length,positive:positive.length};
+}
+function renderTable(rows,cols){
+ if(!rows.length)return '<div class="empty">No output rows.</div>';
+ let html='<div class="table-wrap"><table><thead><tr>'+cols.map(c=>`<th class="${c.num?'num':''}">${c.label}</th>`).join('')+'</tr></thead><tbody>';
+ for(const r of rows.slice(0,5000)){html+='<tr>'+cols.map(c=>{let v=r[c.key];if(v instanceof Date)v=v.toLocaleDateString('en-US');if(c.money)v='$'+fmt(v);else if(c.num)v=Number(v||0).toLocaleString('en-US',{maximumFractionDigits:2});return `<td class="${c.num?'num':''}">${escapeHtml(v??'')}</td>`}).join('')+'</tr>';}
+ html+='</tbody></table></div>';
+ if(rows.length>5000)html+=`<div class="footer-note">Showing first 5,000 of ${rows.length.toLocaleString()} rows. The Excel export includes all rows.</div>`;
+ return html;
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showTab(tab){
+ activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ if(tab==='bill')$('tableArea').innerHTML=renderTable(billRows,[{key:'Vendor',label:'Vendor'},{key:'TxnDate',label:'Txn Date'},{key:'Refnumber',label:'Reference'},{key:'BillDue',label:'Bill Due'},{key:'Memo',label:'Memo'},{key:'Items item',label:'Item'},{key:'Items Qty',label:'Qty',num:true},{key:'Items cost (unit)',label:'Unit Cost',money:true,num:true},{key:'Items Amt',label:'Amount',money:true,num:true}]);
+ if(tab==='invoice')$('tableArea').innerHTML=renderTable(invoiceRows,[{key:'Customer',label:'Customer'},{key:'Template',label:'Template'},{key:'Date',label:'Date'},{key:'Invoice no',label:'Invoice No.'},{key:'Items item',label:'Item'},{key:'Items Qty',label:'Qty',num:true},{key:'Items cost (unit)',label:'Unit Cost',money:true,num:true},{key:'Amount',label:'Amount',money:true,num:true},{key:'Sales Tax Item',label:'Sales Tax Item'},{key:'Tax',label:'Tax'}]);
+ if(tab==='calculation')$('tableArea').innerHTML=renderTable(calcRows,[{key:'Item',label:'Item'},{key:'Qty',label:'Qty',num:true},{key:'Amount',label:'Amount',money:true,num:true},{key:'Per Unit Selling Price',label:'Per Unit Selling Price',money:true,num:true},{key:'Bill per unit cost',label:'Bill per unit cost',money:true,num:true},{key:'Bill amount',label:'Bill amount',money:true,num:true},{key:'Fdate',label:'Fdate'}]);
+}
+$('fileInput').addEventListener('change',e=>{sourceFile=e.target.files[0]||null;$('fileName').textContent=sourceFile?sourceFile.name:'';$('processBtn').disabled=!sourceFile;$('clearBtn').disabled=!sourceFile;showMessage('');$('results').classList.add('hidden');});
+$('clearBtn').addEventListener('click',()=>{sourceFile=null;$('fileInput').value='';$('fileName').textContent='';$('processBtn').disabled=true;$('clearBtn').disabled=true;$('results').classList.add('hidden');showMessage('');});
+$('processBtn').addEventListener('click',async()=>{
+ if(!sourceFile)return;$('processBtn').disabled=true;$('processBtn').textContent='Processing…';showMessage('');
+ try{
+  const records=await readWorkbook(sourceFile),out=processRecords(records);
+  billRows=out.bill;invoiceRows=out.invoice;calcRows=out.working;transactionCount=out.transactions;months=out.months;
+  $('statTransactions').textContent=out.transactions.toLocaleString();$('statItems').textContent=out.grouped.length.toLocaleString();$('statQty').textContent=fmt(out.grouped.reduce((s,r)=>s+r.qty,0));$('statAmount').textContent='$'+fmt(out.grouped.reduce((s,r)=>s+r.billAmount,0));
+  $('results').classList.remove('hidden');showTab('bill');
+  if(out.months.length>1)showMessage(`Found ${out.months.length} distinct months. The supplied Access SQL cross-joins every month to every item, so the output contains ${out.bill.length.toLocaleString()} rows (${out.grouped.length.toLocaleString()} items × ${out.months.length} months). Confirm this is intended before exporting.`,'warning');
+  else showMessage(`Processed ${out.transactions.toLocaleString()} transaction rows into ${out.grouped.length.toLocaleString()} grouped items. Bill and Invoice previews are ready.`,'success');
+ }catch(err){showMessage(escapeHtml(err.message),'error');$('results').classList.add('hidden');}
+ finally{$('processBtn').disabled=!sourceFile;$('processBtn').textContent='Process report';}
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('downloadBtn').addEventListener('click',()=>{
+ if(!window.XLSX){showMessage('Excel export library is unavailable. Check your internet connection.','error');return;}
+ const wb=XLSX.utils.book_new();
+ const billExport=billRows.map(r=>({'Vendor':r.Vendor,'TxnDate':r.TxnDate,'Refnumber':r.Refnumber,'Bill due':r.BillDue,'Memo (common for all)':r.Memo,'Items item':r['Items item'],'Items Qty':r['Items Qty'],'Items cost (unit)':r['Items cost (unit)'],'Items Amt':r['Items Amt']}));
+ const workingExport=calcRows.map(r=>({'Item':r.Item,'Qty':r.Qty,'Amount':r.Amount,'Per Unit Selling Price':r['Per Unit Selling Price'],'Bill per unit cost':r['Bill per unit cost'],'Bill amount':r['Bill amount'],'Fdate':r.Fdate}));
+ const invExport=invoiceRows.map(r=>({'Customer':r.Customer,'Template':r.Template,'Date':r.Date,'Invoice no':r['Invoice no'],'Items item':r['Items item'],'Items Qty':r['Items Qty'],'Items cost (unit)':r['Items cost (unit)'],'Amount':r.Amount,'Sales Tax Item':r['Sales Tax Item'],'Tax':r.Tax}));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(billExport),'Bills');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(invExport),'Invoice');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(workingExport),'Working');
+ XLSX.writeFile(wb,'Efficient_Commerce_Bills_and_Invoice.xlsx');
+});
+</script>
+</body>
+</html>
